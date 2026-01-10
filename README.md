@@ -21,7 +21,7 @@ images = [7, 17, 29].map { |m|
   img
 }
 
-dev = Pixoo::Client.find_all.first
+dev = Pixoo::Device.find_all.first
 dev.send_animation images
 sleep 1
 
@@ -35,7 +35,7 @@ Read a PNG and display it:
 ```ruby
 img = Pixoo::ImageBuffer.from_png ARGV[0]
 
-dev = Pixoo::Client.find_all.first
+dev = Pixoo::Device.find_all.first
 dev.send_animation [img]
 ```
 
@@ -56,7 +56,7 @@ I've configured the sign as follows:
 
 
 ```ruby
-dev = Pixoo::Client.find_all.first
+dev = Pixoo::Device.find_all.first
 
 label = dev.new_display_item(id: 1,
   type: Pixoo::DisplayItem::TEXT_MESSAGE,

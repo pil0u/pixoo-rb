@@ -6,7 +6,7 @@ require "socket"
 module Pixoo
   autoload :ImageBuffer, "pixoo/image_buffer"
 
-  class Client
+  class Device
     class << self
       # Discover devices on local network (no internet required)
       def discover_local(subnet = nil)
@@ -284,8 +284,8 @@ module Pixoo
 end
 
 if $0 == __FILE__
-  p Pixoo::Client.find_all
-  dev = Pixoo::Client.find_all.first
+  p Pixoo::Device.find_all
+  dev = Pixoo::Device.find_all.first
 
   #img = Pixoo::ImageBuffer.from_png ARGV[0]
   #dev.send_animation [img]
