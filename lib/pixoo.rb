@@ -1,18 +1,44 @@
 require "net/http"
 require "json"
 require "base64"
+require "socket"
 
 module Pixoo
   autoload :ImageBuffer, "pixoo/image_buffer"
 
   class Client
-    def self.find_all
-      http = Net::HTTP.new("app.divoom-gz.com", 443)
-      http.use_ssl = true
-      response = http.request(Net::HTTP::Post.new("/Device/ReturnSameLANDevice"))
-      JSON.parse(response.body)["DeviceList"].map {
-        new(_1["DevicePrivateIP"], name: _1["DeviceName"], id: _1["DeviceId"], mac: _1["DeviceMac"])
-      }
+    class << self
+      # Discover devices on local network (no internet required)
+      def discover_local(subnet = nil)
+        subnet ||= Socket.ip_address_list.find(&:ipv4_private?).ip_address.split(".")[0..2].join(".")
+
+        threads = (1..254).map do |i|
+          Thread.new { probe("#{subnet}.#{i}") }
+        end
+
+        threads.map(&:value).filter_map { new(_1) if _1 }
+      end
+
+      # Discover via Divoom cloud (requires internet)
+      def find_all
+        http = Net::HTTP.new("app.divoom-gz.com", 443)
+        http.use_ssl = true
+        response = http.request(Net::HTTP::Post.new("/Device/ReturnSameLANDevice"))
+        JSON.parse(response.body)["DeviceList"].map {
+          new(_1["DevicePrivateIP"], name: _1["DeviceName"], id: _1["DeviceId"], mac: _1["DeviceMac"])
+        }
+      end
+
+      private
+
+      def probe(ip)
+        Net::HTTP.start(ip, 80, open_timeout: 0.5, read_timeout: 0.5) do |http|
+          response = http.post("/post", '{"Command":"Device/GetDeviceTime"}')
+          return ip if response.is_a?(Net::HTTPOK)
+        end
+      rescue
+        nil
+      end
     end
 
     attr_reader :ip
