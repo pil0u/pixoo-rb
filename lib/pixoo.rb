@@ -24,9 +24,7 @@ module Pixoo
         http = Net::HTTP.new("app.divoom-gz.com", 443)
         http.use_ssl = true
         response = http.request(Net::HTTP::Post.new("/Device/ReturnSameLANDevice"))
-        JSON.parse(response.body)["DeviceList"].map {
-          new(_1["DevicePrivateIP"], name: _1["DeviceName"], id: _1["DeviceId"], mac: _1["DeviceMac"])
-        }
+        JSON.parse(response.body)["DeviceList"].map { new(_1["DevicePrivateIP"]) }
       end
 
       private
@@ -43,11 +41,8 @@ module Pixoo
 
     attr_reader :ip
 
-    def initialize ip, name: nil, id: nil, mac: nil
+    def initialize(ip)
       @ip = ip
-      @name = name
-      @id = id
-      @mac = mac
     end
 
     def settings
