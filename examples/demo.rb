@@ -9,10 +9,15 @@ $stdout.flush
 devices = Pixoo::Device.scan
 puts " ✓"
 
-if devices.any?
-  puts "Found #{devices.length} device(s):"
-  devices.each { |d| puts "  → #{d.ip}" }
-else
+if devices.empty?
   puts "No device found."
   exit 1
+end
+
+my_pixoo = devices.first
+
+puts "Found #{devices.length} device(s):"
+devices.each do |device|
+  suffix = device == my_pixoo ? " (selected)" : ""
+  puts "  → #{device.ip}#{suffix}"
 end
