@@ -8,9 +8,9 @@ module Pixoo
 
   class Device
     class << self
-      # Discover devices on local network (no internet required)
-      def discover_local(subnet = nil)
-        subnet ||= Socket.ip_address_list.find(&:ipv4_private?).ip_address.split(".")[0..2].join(".")
+      # Scan local network for devices (no internet required)
+      def scan
+        subnet = Socket.ip_address_list.find(&:ipv4_private?).ip_address.split(".")[0..2].join(".")
 
         threads = (1..254).map do |i|
           Thread.new { probe("#{subnet}.#{i}") }
@@ -19,8 +19,8 @@ module Pixoo
         threads.map(&:value).filter_map { new(_1) if _1 }
       end
 
-      # Discover via Divoom cloud (requires internet)
-      def find_all
+      # Fetch devices via Divoom cloud (requires internet)
+      def from_cloud
         http = Net::HTTP.new("app.divoom-gz.com", 443)
         http.use_ssl = true
         response = http.request(Net::HTTP::Post.new("/Device/ReturnSameLANDevice"))

@@ -6,7 +6,7 @@ require "pixoo"
 print "Scanning local network"
 $stdout.flush
 
-devices = Pixoo::Device.discover_local
+devices = Pixoo::Device.scan
 puts " ✓"
 
 if devices.any?
