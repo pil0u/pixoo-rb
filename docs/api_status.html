@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Pixoo API Status</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: 13px/1.6 ui-monospace, monospace; background: #0a0a0a; color: #e6e6e6; padding: 2rem; }
+    h1 { font-size: 1.2rem; color: #6cb6ff; margin-bottom: 0.5rem; }
+    p.meta { color: #999; font-size: 0.85rem; margin-bottom: 2rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 0.4rem 0.8rem; border-bottom: 1px solid #2a2a2a; vertical-align: top; }
+    th { color: #888; font-weight: normal; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:hover { background: #151515; }
+    .ok { color: #56d364; }
+    .fail { color: #f85149; }
+    .no { color: #555; }
+    .method { color: #d2a8ff; font-size: 0.85rem; }
+    .get { color: #56d364; font-size: 0.65rem; font-weight: bold; letter-spacing: 0.03em; }
+    .set { color: #ffa657; font-size: 0.65rem; font-weight: bold; letter-spacing: 0.03em; }
+    .act { color: #888; font-size: 0.65rem; font-weight: bold; letter-spacing: 0.03em; }
+    .section { background: #1a1a1a; }
+    .section td { padding: 0.6rem 0.8rem; border-bottom: 2px solid #333; color: #6cb6ff; font-weight: bold; }
+    .legend { display: flex; gap: 2rem; margin-bottom: 1.5rem; font-size: 0.85rem; color: #bbb; }
+    .legend span { display: flex; align-items: center; gap: 0.4rem; }
+    .stats { color: #888; margin-bottom: 1rem; }
+    .stats strong { color: #ccc; }
+    details summary { cursor: pointer; color: #ffa657; font-weight: 500; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::before { content: "▸ "; color: #555; }
+    details[open] summary::before { content: "▾ "; color: #888; }
+    details summary:hover { color: #ffb87a; }
+    .payload { background: #111; border: 1px solid #2a2a2a; border-radius: 3px; padding: 0.5rem; margin-top: 0.4rem; font-size: 0.75rem; color: #aaa; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+    .payload .label { color: #666; font-size: 0.65rem; text-transform: uppercase; margin-bottom: 0.2rem; display: block; }
+    .payload .req, .payload .res { margin-bottom: 0.4rem; }
+    .k { color: #ffa657; }
+    .s { color: #a5d6ff; }
+    .n { color: #56d364; }
+    .c { color: #555; font-style: italic; }
+    .cmd { color: #ffa657; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<h1>pixoo-rb API Status</h1>
+<p class="meta">Last updated: 2026-01-11 · Sources: Cloud HAR capture, local device testing</p>
+<p class="meta" style="color:#666; font-style:italic;">This documentation was largely generated with AI assistance, using inputs from: the official Divoom API docs, personal app traffic captures (Proxyman), local device experimentation, and community resources.</p>
+
+<div class="legend">
+  <span><span class="ok">●</span> Tested &amp; Working</span>
+  <span><span class="no">○</span> Not tested</span>
+  <span><span class="fail">●</span> Tested &amp; Failed</span>
+  <span>|</span>
+  <span><span class="get">GET</span> Read</span>
+  <span><span class="set">SET</span> Write</span>
+  <span><span class="act">ACT</span> Action</span>
+</div>
+
+<p class="stats">
+  <strong>Commands discovered:</strong> 80+ ·
+  <strong>pixoo-rb methods:</strong> 21
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:35%">Command</th>
+      <th style="width:5%"></th>
+      <th style="width:6%">HAR</th>
+      <th style="width:8%">Local</th>
+      <th style="width:8%">Cloud API</th>
+      <th>pixoo-rb method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- ALARM -->
+    <tr class="section"><td colspan="6">Alarm</td></tr>
+    <tr><td><details><summary>Alarm/Get</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Alarm/Get"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">AlarmList</span>: [
+  { <span class="k">AlarmId</span>: <span class="n">1</span>, <span class="k">AlarmName</span>: <span class="s">"Alarm 1"</span>, <span class="k">AlarmTime</span>: <span class="n">420</span>, <span class="k">AlarmWeek</span>: <span class="n">0</span>, <span class="k">AlarmStatus</span>: <span class="n">0</span>, <span class="k">AlarmType</span>: <span class="n">0</span>, <span class="k">AlarmVolume</span>: <span class="n">50</span>, <span class="k">AlarmRepeat</span>: <span class="n">10</span>, <span class="k">AlarmImageFileId</span>: <span class="s">""</span>, <span class="k">AlarmImagePixelId</span>: <span class="s">""</span>, <span class="k">AlarmRingId</span>: <span class="n">0</span> },
+  { <span class="k">AlarmId</span>: <span class="n">2</span>, <span class="k">AlarmName</span>: <span class="s">"Alarm 2"</span>, <span class="k">AlarmTime</span>: <span class="n">480</span>, ... },
+  { <span class="k">AlarmId</span>: <span class="n">3</span>, <span class="k">AlarmName</span>: <span class="s">"Alarm 3"</span>, <span class="k">AlarmTime</span>: <span class="n">540</span>, ... }
+] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="fail">●</td><td class="ok">●</td><td></td></tr>
+    <tr><td><details><summary>Alarm/Set</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Alarm/Set"</span>,
+  <span class="k">AlarmId</span>: <span class="n">1</span>, <span class="k">AlarmName</span>: <span class="s">"Alarm 1"</span>, <span class="k">AlarmTime</span>: <span class="n">420</span>, <span class="k">AlarmWeek</span>: <span class="n">0</span>,
+  <span class="k">AlarmStatus</span>: <span class="n">0</span>, <span class="k">AlarmType</span>: <span class="n">0</span>, <span class="k">AlarmVolume</span>: <span class="n">50</span>, <span class="k">AlarmRepeat</span>: <span class="n">10</span>,
+  <span class="k">AlarmImageFileId</span>: <span class="s">""</span>, <span class="k">AlarmImagePixelId</span>: <span class="s">""</span>, <span class="k">AlarmRingId</span>: <span class="n">0</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="fail">●</td><td class="ok">●</td><td></td></tr>
+
+    <!-- CHANNEL -->
+    <tr class="section"><td colspan="6">Channel</td></tr>
+
+    <tr><td><details><summary>Channel/GetAllConf</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Channel/GetAllConf"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">Brightness</span>: <span class="n">100</span>, <span class="k">RotationFlag</span>: <span class="n">0</span>, <span class="k">ClockTime</span>: <span class="n">60</span>, <span class="k">GalleryTime</span>: <span class="n">60</span>, <span class="k">SingleGalleyTime</span>: <span class="n">-1</span>, <span class="k">PowerOnChannelId</span>: <span class="n">0</span>, <span class="k">GalleryShowTimeFlag</span>: <span class="n">0</span>, <span class="k">CurClockId</span>: <span class="n">182</span>, <span class="k">Time24Flag</span>: <span class="n">0</span>, <span class="k">TemperatureMode</span>: <span class="n">0</span>, <span class="k">GyrateAngle</span>: <span class="n">0</span>, <span class="k">MirrorFlag</span>: <span class="n">0</span>, <span class="k">LightSwitch</span>: <span class="n">1</span> }
+</div></details></td><td class="get">GET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">settings</td></tr>
+
+    <tr><td><details><summary>Channel/GetClockCommentList</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">ClockId</span>: <span class="n">182</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">"Command"</span>: <span class="s">"Channel/GetClockCommentList"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">CommentList</span>: [] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Channel/GetClockConfig</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">ClockId</span>: <span class="n">182</span>, <span class="k">"Command"</span>: <span class="s">"Channel/GetClockConfig"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">ClockConfig</span>: <span class="s">"..."</span> } <span class="c">// base64 encoded config</span>
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/GetClockInfo</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">LcdIndex</span>: <span class="n">0</span>, <span class="k">LcdIndependence</span>: <span class="n">0</span>, <span class="k">"Command"</span>: <span class="s">"Channel/GetClockInfo"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">Brightness</span>: <span class="n">100</span>, <span class="k">ClockId</span>: <span class="n">0</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/GetConfig</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Channel/GetConfig"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">ChannelIndex</span>: <span class="n">0</span>, <span class="k">RotationFlag</span>: <span class="n">0</span>, <span class="k">ClockTime</span>: <span class="n">60</span>, <span class="k">GalleryTime</span>: <span class="n">60</span>, <span class="k">SingleGalleyTime</span>: <span class="n">-1</span>, <span class="k">GalleryShowTimeFlag</span>: <span class="n">-1</span>, <span class="k">StartUpClockId</span>: <span class="n">57</span>, <span class="k">StartUpClockImageFileId</span>: <span class="s">"group1/M00/..."</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/GetIndex</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Channel/GetIndex"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">SelectIndex</span>: <span class="n">0-4</span> } <span class="c">// 0=Faces, 1=Cloud, 2=Visualizer, 3=Custom, 4=Black</span>
+</div></details></td><td class="get">GET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">channel</td></tr>
+
+    <tr><td><details><summary>Channel/GetNightView</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Channel/GetNightView"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">OnOff</span>: <span class="n">0</span>, <span class="k">StartTime</span>: <span class="n">0</span>, <span class="k">EndTime</span>: <span class="n">360</span>, <span class="k">Brightness</span>: <span class="n">50</span> } <span class="c">// times in minutes from midnight</span>
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/GetOnOff</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Channel/GetOnOff"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">OnOff</span>: <span class="n">0</span>, <span class="k">StartTime</span>: <span class="n">1320</span>, <span class="k">EndTime</span>: <span class="n">360</span> } <span class="c">// auto on/off schedule, times in minutes</span>
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/GetOnOffScreen</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">LcdIndex</span>: <span class="n">0</span>, <span class="k">LcdIndependence</span>: <span class="n">0</span>, <span class="k">"Command"</span>: <span class="s">"Channel/GetOnOffScreen"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">OnOff</span>: <span class="n">1</span> } <span class="c">// 1=screen on, 0=off</span>
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/MyClockGetList</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">Flag</span>: <span class="n">0</span>, <span class="k">Language</span>: <span class="s">"en"</span>, <span class="k">CountryISOCode</span>: <span class="s">"FR"</span>, <span class="k">"Command"</span>: <span class="s">"Channel/MyClockGetList"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">ClockList</span>: [
+  { <span class="k">ClockId</span>: <span class="n">182</span>, <span class="k">ClockName</span>: <span class="s">"Weather ONE"</span>, <span class="k">ClockType</span>: <span class="n">0</span>, <span class="k">ImagePixelId</span>: <span class="s">"group1/M00/..."</span>, <span class="k">Position</span>: <span class="n">11</span> },
+  { <span class="k">ClockId</span>: <span class="n">57</span>, <span class="k">ClockName</span>: <span class="s">"Cloud Channel"</span>, <span class="k">ClockType</span>: <span class="n">1</span>, <span class="k">Position</span>: <span class="n">10</span> },
+  { <span class="k">ClockId</span>: <span class="n">61</span>, <span class="k">ClockName</span>: <span class="s">"Custom 1"</span>, <span class="k">ClockType</span>: <span class="n">3</span>, <span class="k">Position</span>: <span class="n">9</span> },
+  ...
+], <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Command</span>: <span class="s">"Channel/MyClockGetList"</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/OnOffScreen</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Channel/OnOffScreen"</span>, <span class="k">OnOff</span>: <span class="n">0|1</span> }
+
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">OnOff</span>: <span class="n">0</span>, <span class="k">"Command"</span>: <span class="s">"Channel/OnOffScreen"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/SetBrightness</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Channel/SetBrightness"</span>, <span class="k">Brightness</span>: <span class="n">0-100</span> }
+
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Brightness</span>: <span class="n">53</span>, <span class="k">"Command"</span>: <span class="s">"Channel/SetBrightness"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td class="method">set_brightness</td></tr>
+
+    <tr><td><details><summary>Channel/SetClockSelectId</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Channel/SetClockSelectId"</span>, <span class="k">ClockId</span>: <span class="n">int</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/SetConfig</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">ChannelIndex</span>: <span class="n">0</span>, <span class="k">ClockTime</span>: <span class="n">60</span>, <span class="k">GalleryTime</span>: <span class="n">60</span>, <span class="k">SingleGalleyTime</span>: <span class="n">-1</span>, <span class="k">GalleryShowTimeFlag</span>: <span class="n">-1</span>, <span class="k">RotationFlag</span>: <span class="n">0</span>, <span class="k">StartUpClockId</span>: <span class="n">57</span>, <span class="k">StartUpClockImageFileId</span>: <span class="s">"group1/M00/..."</span>, <span class="k">"Command"</span>: <span class="s">"Channel/SetConfig"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/SetCustomPageIndex</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Channel/SetCustomPageIndex"</span>, <span class="k">CustomPageIndex</span>: <span class="n">0-2</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">select_custom_page</td></tr>
+
+    <tr><td><details><summary>Channel/SetEqPosition</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Channel/SetEqPosition"</span>, <span class="k">EqPosition</span>: <span class="n">0-4</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/SetIndex</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Channel/SetIndex"</span>, <span class="k">SelectIndex</span>: <span class="n">0-4</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">set_channel</td></tr>
+
+    <tr><td><details><summary>Channel/SetNightView</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Brightness</span>: <span class="n">50</span>, <span class="k">OnOff</span>: <span class="n">1</span>, <span class="k">StartTime</span>: <span class="n">0</span>, <span class="k">EndTime</span>: <span class="n">360</span>, <span class="k">"Command"</span>: <span class="s">"Channel/SetNightView"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Command</span>: <span class="s">"Channel/SetNightView"</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/SetOnOff</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">OnOff</span>: <span class="n">1</span>, <span class="k">StartTime</span>: <span class="n">1320</span>, <span class="k">EndTime</span>: <span class="n">540</span>, <span class="k">"Command"</span>: <span class="s">"Channel/SetOnOff"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Command</span>: <span class="s">"Channel/SetOnOff"</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/CloudIndex</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Channel/CloudIndex"</span>, <span class="k">Index</span>: <span class="n">int</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/StoreClockGetClassify</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">CountryISOCode</span>: <span class="s">"FR"</span>, <span class="k">Language</span>: <span class="s">"en"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ClassifyList</span>: [
+  { <span class="k">ClassifyId</span>: <span class="n">24</span>, <span class="k">ClassifyName</span>: <span class="s">"Pixel Art"</span> },
+  { <span class="k">ClassifyId</span>: <span class="n">4</span>, <span class="k">ClassifyName</span>: <span class="s">"Normal"</span> },
+  { <span class="k">ClassifyId</span>: <span class="n">2</span>, <span class="k">ClassifyName</span>: <span class="s">"Social"</span> },
+  { <span class="k">ClassifyId</span>: <span class="n">6</span>, <span class="k">ClassifyName</span>: <span class="s">"financial"</span> },
+  { <span class="k">ClassifyId</span>: <span class="n">30</span>, <span class="k">ClassifyName</span>: <span class="s">"Nature&Weather"</span> },
+  { <span class="k">ClassifyId</span>: <span class="n">10</span>, <span class="k">ClassifyName</span>: <span class="s">"HOLIDAYS"</span> },
+  { <span class="k">ClassifyId</span>: <span class="n">12</span>, <span class="k">ClassifyName</span>: <span class="s">"TOOLS"</span> },
+  { <span class="k">ClassifyId</span>: <span class="n">18</span>, <span class="k">ClassifyName</span>: <span class="s">"Sport"</span> },
+  { <span class="k">ClassifyId</span>: <span class="n">8</span>, <span class="k">ClassifyName</span>: <span class="s">"Game"</span> },
+  { <span class="k">ClassifyId</span>: <span class="n">28</span>, <span class="k">ClassifyName</span>: <span class="s">"Smart hardware"</span> },
+  { <span class="k">ClassifyId</span>: <span class="n">16</span>, <span class="k">ClassifyName</span>: <span class="s">"Custom"</span> },
+  { <span class="k">ClassifyId</span>: <span class="n">26</span>, <span class="k">ClassifyName</span>: <span class="s">"Plan"</span> }
+] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/StoreClockGetList</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">DeviceId</span>, <span class="k">ClassifyId</span>: <span class="n">24</span>, <span class="k">Flag</span>: <span class="n">0</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">CountryISOCode</span>: <span class="s">"FR"</span>, <span class="k">Language</span>: <span class="s">"en"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ClockList</span>: [
+  { <span class="k">ClockId</span>: <span class="n">57</span>, <span class="k">ClockName</span>: <span class="s">"Cloud Channel"</span>, <span class="k">ClockType</span>: <span class="n">1</span>, <span class="k">AddFlag</span>: <span class="n">1</span>, <span class="k">ImagePixelId</span>: <span class="s">"group1/M00/..."</span> },
+  { <span class="k">ClockId</span>: <span class="n">59</span>, <span class="k">ClockName</span>: <span class="s">"Visualizer"</span>, <span class="k">ClockType</span>: <span class="n">2</span>, <span class="k">AddFlag</span>: <span class="n">0</span> },
+  ...
+] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Channel/StoreGetBanner</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Language</span>: <span class="s">"en"</span>, <span class="k">CountryISOCode</span>: <span class="s">"FR"</span>, <span class="k">"Command"</span>: <span class="s">"Channel/StoreGetBanner"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">BannerList</span>: [
+  { <span class="k">BannerName</span>: <span class="s">"Twitch"</span>, <span class="k">BannerImageId</span>: <span class="s">"group1/M00/..."</span>, <span class="k">ClockList</span>: [
+    { <span class="k">ClockId</span>: <span class="n">248</span>, <span class="k">ClockName</span>: <span class="s">"New Twitch Account"</span>, <span class="k">ClockType</span>: <span class="n">0</span>, <span class="k">AddFlag</span>: <span class="n">0</span> }
+  ] }
+], <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Command</span>: <span class="s">"Channel/StoreGetBanner"</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <!-- DEVICE -->
+    <tr class="section"><td colspan="6">Device</td></tr>
+
+    <tr><td><details><summary>Device/GetDeviceTime</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/GetDeviceTime"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">UTCTime</span>: <span class="n">1736609445</span>, <span class="k">LocalTime</span>: <span class="s">"2026-01-11 18:30:45"</span> }
+</div></details></td><td class="get">GET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">time</td></tr>
+
+    <tr><td><details><summary>Device/GetListV2</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Device/GetListV2"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">UserPublicIP</span>: <span class="s">"82.67.102.224"</span>, <span class="k">DeviceList</span>: [{
+  <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>,
+  <span class="k">DeviceName</span>: <span class="s">"pilpixoo64"</span>,
+  <span class="k">DevicePrivateIP</span>: <span class="s">"192.168.1.4"</span>,
+  <span class="k">DevicePublicIP</span>: <span class="s">"82.67.102.224"</span>,
+  <span class="k">DeviceSSID</span>: <span class="s">"pivette"</span>,
+  <span class="k">DeviceType</span>: <span class="n">92</span>,
+  <span class="k">DeviceBlueTooth</span>: <span class="s">"&lt;MAC_ADDRESS&gt;"</span>,
+  <span class="k">DeviceVersion</span>: <span class="n">92068</span>,
+  <span class="k">MasterFlag</span>: <span class="n">1</span>,
+  <span class="k">NetMask</span>: <span class="s">"255.255.255.0"</span>
+}] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/GetNewBind</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Device/GetNewBind"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">NewBindFlag</span>: <span class="n">0</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/GetShareCodeV2</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Device/GetShareCodeV2"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">ShareCode</span>: <span class="n">61587414</span>, <span class="k">ExpireTime</span>: <span class="n">1768209799</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/GetUpdateInfo</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Language</span>: <span class="s">"en"</span>, <span class="k">TestFlag</span>: <span class="n">0</span> }
+
+<span class="label">Response</span>
+{ <span class="k">CanUpdate</span>: <span class="n">0</span>, <span class="k">Version</span>: <span class="s">"1:Fix bugs!"</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/GetWeatherInfo</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/GetWeatherInfo"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">Weather</span>: <span class="s">"Cloudy"</span>, <span class="k">CurTemp</span>: <span class="n">15</span>, <span class="k">MinTemp</span>: <span class="n">8</span>, <span class="k">MaxTemp</span>: <span class="n">18</span>, <span class="k">Humidity</span>: <span class="n">75</span> }
+</div></details></td><td class="get">GET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/DeleteResetAll</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Device/DeleteResetAll"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="act">ACT</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Device/DeleteShareCodeV2</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Device/DeleteShareCodeV2"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="act">ACT</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/PlayBuzzer</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/PlayBuzzer"</span>, <span class="k">ActiveTimeInCycle</span>: <span class="n">500</span>, <span class="k">OffTimeInCycle</span>: <span class="n">500</span>, <span class="k">PlayTotalTime</span>: <span class="n">3000</span> }
+</div></details></td><td class="act">ACT</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/PlayTFGif</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/PlayTFGif"</span>, <span class="k">FileType</span>: <span class="n">2</span>, <span class="k">FileName</span>: <span class="s">"folder/file.gif"</span> }
+</div></details></td><td class="act">ACT</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/ResetAll</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Device/ResetAll"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">AppFlag</span>: <span class="n">1</span> }
+</div></details></td><td class="act">ACT</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/ReturnSameLANDevice</summary><div class="payload">
+<span class="label">Request</span>
+POST https://app.divoom-gz.com/Device/ReturnSameLANDevice
+
+<span class="label">Response</span>
+{ <span class="k">DeviceList</span>: [{ <span class="k">DeviceName</span>, <span class="k">DeviceId</span>, <span class="k">DevicePrivateIP</span>, <span class="k">DeviceMac</span>, <span class="k">Hardware</span>: <span class="n">92</span> }] }
+</div></details></td><td class="get">GET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">Device.from_cloud</td></tr>
+
+    <tr><td><details><summary>Device/SetDisTempMode</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/SetDisTempMode"</span>, <span class="k">Mode</span>: <span class="n">0|1</span> } <span class="c">// 0=°C, 1=°F</span>
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/SetHighLightMode</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/SetHighLightMode"</span>, <span class="k">Mode</span>: <span class="n">0|1</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/SetMirrorMode</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/SetMirrorMode"</span>, <span class="k">Mode</span>: <span class="n">0|1</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/SetName</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">DeviceName</span>: <span class="s">"pilpixoo64"</span>, <span class="k">"Command"</span>: <span class="s">"Device/SetName"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Command</span>: <span class="s">"Device/SetName"</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/SetScreenRotationAngle</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/SetScreenRotationAngle"</span>, <span class="k">Mode</span>: <span class="n">0|1|2|3</span> } <span class="c">// 0°, 90°, 180°, 270°</span>
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/SetTime24Flag</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/SetTime24Flag"</span>, <span class="k">Mode</span>: <span class="n">0|1</span> } <span class="c">// 0=12h, 1=24h</span>
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/SetUTC</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/SetUTC"</span>, <span class="k">Utc</span>: <span class="n">1736609445</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/SetWhiteBalance</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/SetWhiteBalance"</span>, <span class="k">RValue</span>: <span class="n">100</span>, <span class="k">GValue</span>: <span class="n">100</span>, <span class="k">BValue</span>: <span class="n">100</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Device/SysReboot</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Device/SysReboot"</span> }
+</div></details></td><td class="act">ACT</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <!-- DRAW -->
+    <tr class="section"><td colspan="6">Draw</td></tr>
+
+    <tr><td><details><summary>Draw/ClearHttpText</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Draw/ClearHttpText"</span> }
+</div></details></td><td class="act">ACT</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">clear_all_text</td></tr>
+
+    <tr><td><details><summary>Draw/CommandList</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Draw/CommandList"</span>, <span class="k">CommandList</span>: [{ <span class="k">Command</span>: <span class="s">"..."</span>, ... }, ...] }
+</div></details></td><td class="act">ACT</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Draw/GetHttpGifId</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Draw/GetHttpGifId"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">PicId</span>: <span class="n">1</span> }
+</div></details></td><td class="get">GET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">current_image_id</td></tr>
+
+    <tr><td><details><summary>Draw/GetPaletteV2</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">100</span>, <span class="k">AndroidFlag</span>: <span class="n">0</span> }
+
+<span class="label">Response</span>
+{ <span class="k">PaletteList</span>: [
+  { <span class="k">PaletteId</span>: <span class="n">16552303</span>, <span class="k">Name</span>: <span class="s">"BaseColor"</span>, <span class="k">ColorList</span>: [<span class="s">"SVea"</span>, <span class="s">"AAAA"</span>, <span class="s">"/wAA"</span>, ...] },
+  { <span class="k">PaletteId</span>: <span class="n">16552305</span>, <span class="k">Name</span>: <span class="s">"blk-36"</span>, ... },
+  { <span class="k">PaletteId</span>: <span class="n">16552307</span>, <span class="k">Name</span>: <span class="s">"blk-neo"</span>, ... },
+  { <span class="k">PaletteId</span>: <span class="n">16552309</span>, <span class="k">Name</span>: <span class="s">"color-graphics-adapter"</span>, ... },
+  { <span class="k">PaletteId</span>: <span class="n">16552311</span>, <span class="k">Name</span>: <span class="s">"dirtyboy"</span>, ... },
+  { <span class="k">PaletteId</span>: <span class="n">16552313</span>, <span class="k">Name</span>: <span class="s">"endesga-16"</span>, ... },
+  { <span class="k">PaletteId</span>: <span class="n">16552315</span>, <span class="k">Name</span>: <span class="s">"japanese-woodblock"</span>, ... },
+  { <span class="k">PaletteId</span>: <span class="n">16552317</span>, <span class="k">Name</span>: <span class="s">"lospec500"</span>, ... },
+  { <span class="k">PaletteId</span>: <span class="n">16552319</span>, <span class="k">Name</span>: <span class="s">"lux3k.hex"</span>, ... },
+  { <span class="k">PaletteId</span>: <span class="n">16552321</span>, <span class="k">Name</span>: <span class="s">"pear36"</span>, ... },
+  { <span class="k">PaletteId</span>: <span class="n">16552323</span>, <span class="k">Name</span>: <span class="s">"primal8"</span>, ... },
+  { <span class="k">PaletteId</span>: <span class="n">16552325</span>, <span class="k">Name</span>: <span class="s">"sweetie-16"</span>, ... },
+  { <span class="k">PaletteId</span>: <span class="n">16552327</span>, <span class="k">Name</span>: <span class="s">"waverator"</span>, ... }
+] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Draw/SetColorListV2</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">PaletteId</span>: <span class="n">16552303</span>, <span class="k">ColorList</span>: [<span class="s">"SVea"</span>, <span class="s">"AAAA"</span>, <span class="s">"/wAA"</span>, ...], <span class="k">"Command"</span>: <span class="s">"Draw/SetColorListV2"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Draw/SetPaletteIndexV2</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Index</span>: <span class="n">0</span>, <span class="k">"Command"</span>: <span class="s">"Draw/SetPaletteIndexV2"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Draw/ResetHttpGifId</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Draw/ResetHttpGifId"</span> }
+</div></details></td><td class="act">ACT</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">reset_images</td></tr>
+
+    <tr><td><details><summary>Draw/SendHttpGif</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Draw/SendHttpGif"</span>, <span class="k">PicNum</span>: <span class="n">1</span>, <span class="k">PicWidth</span>: <span class="n">64</span>, <span class="k">PicOffset</span>: <span class="n">0</span>, <span class="k">PicID</span>: <span class="n">1</span>, <span class="k">PicSpeed</span>: <span class="n">100</span>, <span class="k">PicData</span>: <span class="s">"base64..."</span> }
+</div></details></td><td class="act">ACT</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">send_animation</td></tr>
+
+    <tr><td><details><summary>Draw/SendHttpItemList</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Draw/SendHttpItemList"</span>, <span class="k">ItemList</span>: [{
+  <span class="k">TextId</span>: <span class="n">1</span>, <span class="k">type</span>: <span class="n">22</span>, <span class="k">x</span>: <span class="n">0</span>, <span class="k">y</span>: <span class="n">0</span>, <span class="k">dir</span>: <span class="n">0</span>, <span class="k">font</span>: <span class="n">0</span>,
+  <span class="k">TextWidth</span>: <span class="n">64</span>, <span class="k">Textheight</span>: <span class="n">16</span>, <span class="k">TextString</span>: <span class="s">"Hello"</span>,
+  <span class="k">speed</span>: <span class="n">20</span>, <span class="k">color</span>: <span class="s">"#FFFFFF"</span>, <span class="k">align</span>: <span class="n">1</span>
+}] }
+</div></details></td><td class="act">ACT</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">send_display_list</td></tr>
+
+    <tr><td><details><summary>Draw/SendHttpText</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Draw/SendHttpText"</span>, <span class="k">TextId</span>: <span class="n">1</span>, <span class="k">x</span>: <span class="n">0</span>, <span class="k">y</span>: <span class="n">0</span>, <span class="k">dir</span>: <span class="n">0</span>, <span class="k">font</span>: <span class="n">0-7</span>, <span class="k">TextWidth</span>: <span class="n">64</span>, <span class="k">speed</span>: <span class="n">20</span>, <span class="k">TextString</span>: <span class="s">"Hello"</span>, <span class="k">color</span>: <span class="s">"#FFFFFF"</span>, <span class="k">align</span>: <span class="n">1-3</span> }
+</div></details></td><td class="act">ACT</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">send_text</td></tr>
+
+    <tr><td><details><summary>Draw/SendRemote</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Draw/SendRemote"</span>, <span class="k">ImgAddr</span>: <span class="s">"http://..."</span> }
+</div></details></td><td class="act">ACT</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Draw/UseHTTPCommandSource</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Draw/UseHTTPCommandSource"</span> } <span class="c">// enable HTTP control mode</span>
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <!-- MEMORIAL -->
+    <tr class="section"><td colspan="6">Memorial</td></tr>
+    <tr><td><details><summary>Memorial/Get</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Memorial/Get"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">MemorialList</span>: [
+  { <span class="k">MemorialId</span>: <span class="n">1</span>, <span class="k">MemorialName</span>: <span class="s">"Memorial 1"</span>, <span class="k">MemorialDate</span>: <span class="s">"2026-01-01"</span>, <span class="k">MemorialStatus</span>: <span class="n">0</span>, <span class="k">MemorialImageFileId</span>: <span class="s">""</span>, <span class="k">MemorialImagePixelId</span>: <span class="s">""</span> },
+  { <span class="k">MemorialId</span>: <span class="n">2</span>, <span class="k">MemorialName</span>: <span class="s">"Memorial 2"</span>, <span class="k">MemorialDate</span>: <span class="s">"2026-02-14"</span>, ... },
+  { <span class="k">MemorialId</span>: <span class="n">3</span>, <span class="k">MemorialName</span>: <span class="s">"Memorial 3"</span>, <span class="k">MemorialDate</span>: <span class="s">"2026-12-25"</span>, ... }
+] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Memorial/Set</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Memorial/Set"</span>,
+  <span class="k">MemorialId</span>: <span class="n">1</span>, <span class="k">MemorialName</span>: <span class="s">"Memorial 1"</span>, <span class="k">MemorialDate</span>: <span class="s">"2026-01-01"</span>,
+  <span class="k">MemorialStatus</span>: <span class="n">0</span>, <span class="k">MemorialImageFileId</span>: <span class="s">""</span>, <span class="k">MemorialImagePixelId</span>: <span class="s">""</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <!-- SYSTEM -->
+    <tr class="section"><td colspan="6">System</td></tr>
+
+    <tr><td><details><summary>Sys/GetConf</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Sys/GetConf"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">CurClockId</span>: <span class="n">0</span>, <span class="k">Time24Flag</span>: <span class="n">0</span>, <span class="k">LocationCityName</span>: <span class="s">""</span>, <span class="k">Longitude</span>: <span class="n">2.26</span>, <span class="k">Latitude</span>: <span class="n">50.75</span>, <span class="k">TemperatureMode</span>: <span class="n">0</span>, <span class="k">GyrateAngle</span>: <span class="n">0</span>, <span class="k">TimeZoneName</span>: <span class="s">"America/New York"</span>, <span class="k">TimeZoneValue</span>: <span class="s">"EST5EDT,M3.2.0,M11.1.0"</span>, <span class="k">WhiteBalanceR/G/B</span>: <span class="n">100</span>, <span class="k">MirrorFlag</span>: <span class="n">0</span>, <span class="k">DateFormat</span>: <span class="n">0</span>, <span class="k">BluetoothAutoConnect</span>: <span class="n">1</span>, <span class="k">AutoPowerOff</span>: <span class="n">0</span>, <span class="k">Language</span>: <span class="n">0</span>, <span class="k">LockScreenTime</span>: <span class="n">600</span>, <span class="k">ColorTemp</span>: <span class="n">0</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Sys/SetConf</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">DeviceId</span>, <span class="k">Time24Flag</span>: <span class="n">1</span>, <span class="k">LocationCityName</span>: <span class="s">"Paris"</span>, <span class="k">Latitude</span>: <span class="n">50.75</span>, <span class="k">Longitude</span>: <span class="n">2.2</span>, <span class="k">TimeZoneName</span>: <span class="s">"Europe/Paris"</span>, <span class="k">TimeZoneValue</span>: <span class="s">"CET-1CEST,M3.5.0,M10.5.0/3"</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Sys/LogAndLat</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Sys/LogAndLat"</span>, <span class="k">Longitude</span>: <span class="n">2.35</span>, <span class="k">Latitude</span>: <span class="n">48.85</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">set_weather_area</td></tr>
+
+    <tr><td><details><summary>Sys/TimeZone</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Sys/TimeZone"</span>, <span class="k">TimeZoneValue</span>: <span class="s">"GMT-5"</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <!-- TIMEPLAN -->
+    <tr class="section"><td colspan="6">TimePlan</td></tr>
+    <tr><td><details><summary>TimePlan/GetList</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"TimePlan/GetList"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">TimePlanList</span>: [
+  { <span class="k">TimePlanId</span>: <span class="n">1</span>, <span class="k">TimePlanName</span>: <span class="s">"Plan 1"</span>, <span class="k">TimePlanStatus</span>: <span class="n">0</span> },
+  { <span class="k">TimePlanId</span>: <span class="n">2</span>, <span class="k">TimePlanName</span>: <span class="s">"Plan 2"</span>, <span class="k">TimePlanStatus</span>: <span class="n">0</span> },
+  { <span class="k">TimePlanId</span>: <span class="n">3</span>, <span class="k">TimePlanName</span>: <span class="s">"Plan 3"</span>, <span class="k">TimePlanStatus</span>: <span class="n">0</span> }
+] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>TimePlan/GetPlan</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">TimePlanId</span>: <span class="n">1</span>, <span class="k">"Command"</span>: <span class="s">"TimePlan/GetPlan"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">TimePlanId</span>: <span class="n">1</span>, <span class="k">TimePlanName</span>: <span class="s">"Plan 1"</span>, <span class="k">TimePlanStatus</span>: <span class="n">0</span>,
+  <span class="k">TimePlanItemList</span>: [{ <span class="k">ItemId</span>, <span class="k">StartTime</span>, <span class="k">EndTime</span>, <span class="k">ChannelIndex</span>, <span class="k">ClockId</span>, ... }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <!-- TOOLS -->
+    <tr class="section"><td colspan="6">Tools</td></tr>
+
+    <tr><td><details><summary>Tools/SetNoiseStatus</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Tools/SetNoiseStatus"</span>, <span class="k">NoiseStatus</span>: <span class="n">0|1</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">noise</td></tr>
+
+    <tr><td><details><summary>Tools/SetScoreBoard</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Tools/SetScoreBoard"</span>, <span class="k">BlueScore</span>: <span class="n">0</span>, <span class="k">RedScore</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">scoreboard</td></tr>
+
+    <tr><td><details><summary>Tools/SetStopWatch</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Tools/SetStopWatch"</span>, <span class="k">Status</span>: <span class="n">0|1|2</span> } <span class="c">// 0=stop, 1=start, 2=reset</span>
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">stopwatch</td></tr>
+
+    <tr><td><details><summary>Tools/SetTimer</summary><div class="payload">
+<span class="label">Request (local)</span>
+{ <span class="k">"Command"</span>: <span class="s">"Tools/SetTimer"</span>, <span class="k">Minute</span>: <span class="n">5</span>, <span class="k">Second</span>: <span class="n">0</span>, <span class="k">Status</span>: <span class="n">0|1</span> }
+</div></details></td><td class="set">SET</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="method">countdown</td></tr>
+
+    <!-- CLOUD-ONLY -->
+    <tr class="section"><td colspan="6">Cloud-only (appin.divoom-gz.com)</td></tr>
+
+    <tr><td><details><summary>App/SetIP</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">AppIP</span>: <span class="s">"192.168.1.5"</span>, <span class="k">NetMask</span>: <span class="s">"255.255.255.0"</span>, <span class="k">"Command"</span>: <span class="s">"App/SetIP"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Cloud/GetHotExpert</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">"Command"</span>: <span class="s">"Cloud/GetHotExpert"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">ExpertList</span>: [{ <span class="k">UserId</span>, <span class="k">NickName</span>, <span class="k">HeadId</span>, <span class="k">FollowCnt</span>, <span class="k">IsFollow</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Cloud/GetMatchInfo</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">CountryISOCode</span>: <span class="s">"FR"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">MatchKey</span>: <span class="s">"NYE Rave2026"</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Dialog/GetInfo</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">AnnLastIndex</span>: <span class="n">0</span>, <span class="k">Language</span>: <span class="s">"en"</span>, <span class="k">RegionId</span>: <span class="s">"33"</span>, <span class="k">IsAndroid</span>: <span class="n">0</span>, <span class="k">"Command"</span>: <span class="s">"Dialog/GetInfo"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">AppVersion</span>: <span class="n">3002</span>, <span class="k">AppDescribe</span>: <span class="s">"..."</span>, <span class="k">LotteryCnt</span>: <span class="s">"1"</span>, <span class="k">LotteryImageFileId</span>: <span class="s">"group1/M00/..."</span>, <span class="k">MedalList</span>: [], <span class="k">MedalValidCnt</span>: <span class="n">0</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Discount/GetMyList</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Discount/GetMyList"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">DiscountList</span>: [] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Discover/GetAlbumListV3</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">Language</span>: <span class="s">"en"</span>, <span class="k">"Command"</span>: <span class="s">"Discover/GetAlbumListV3"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">AlbumList</span>: [{ <span class="k">AlbumId</span>, <span class="k">AlbumName</span>, <span class="k">AlbumImageId</span>, <span class="k">FileCount</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>DiscoverBanner</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">RegionId</span>: <span class="s">"33"</span>, <span class="k">"Command"</span>: <span class="s">"DiscoverBanner"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">BannerList</span>: [
+  { <span class="k">ImageId</span>: <span class="s">"group1/M00/0B/0C/..."</span>, <span class="k">LinkUrl</span>: <span class="s">"https://divoom.com/products/times-frame"</span>, <span class="k">AdvertName</span>: <span class="s">""</span> },
+  { <span class="k">ImageId</span>: <span class="s">"group1/M00/12/C9/..."</span>, <span class="k">LinkUrl</span>: <span class="s">"https://divoom.com/products/divoom-pro"</span>, <span class="k">AdvertName</span>: <span class="s">""</span> },
+  ...
+], <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Command</span>: <span class="s">"DiscoverBanner"</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>EveryDayMission</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"EveryDayMission"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">MissionList</span>: [{ <span class="k">MissionId</span>, <span class="k">MissionName</span>, <span class="k">MissionStatus</span>, <span class="k">MissionReward</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Forum/GetList</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">TagId</span>: <span class="n">0</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">"Command"</span>: <span class="s">"Forum/GetList"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">ForumList</span>: [{ <span class="k">ForumId</span>, <span class="k">ForumTitle</span>, <span class="k">ForumContent</span>, <span class="k">ForumImageList</span>, <span class="k">UserId</span>, <span class="k">NickName</span>, <span class="k">HeadId</span>, <span class="k">LikeCnt</span>, <span class="k">CommentCnt</span>, <span class="k">CreateTime</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Forum/GetTag</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">"Command"</span>: <span class="s">"Forum/GetTag"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">TagList</span>: [{ <span class="k">TagId</span>, <span class="k">TagName</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>GetBuddyInfo</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"GetBuddyInfo"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">BuddyList</span>: [{ <span class="k">UserId</span>, <span class="k">NickName</span>, <span class="k">HeadId</span>, <span class="k">IsOnline</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>GetCategoryFileListV2</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Classify</span>: <span class="n">3</span>, <span class="k">FileType</span>: <span class="n">5</span>, <span class="k">FileSize</span>: <span class="n">7</span>, <span class="k">FileSort</span>: <span class="n">1</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">RefreshIndex</span>: <span class="n">0</span>, <span class="k">Version</span>: <span class="n">19</span>, <span class="k">"Command"</span>: <span class="s">"GetCategoryFileListV2"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">FileListNum</span>: <span class="n">1000</span>, <span class="k">CurListNum</span>: <span class="n">30</span>, <span class="k">FileList</span>: [
+  { <span class="k">GalleryId</span>: <span class="n">4262821</span>, <span class="k">UserId</span>: <span class="n">403932053</span>, <span class="k">UserName</span>: <span class="s">"renevanbelzen"</span>, <span class="k">Level</span>: <span class="n">22</span>, <span class="k">FileId</span>: <span class="s">"group1/M00/..."</span>, <span class="k">FileName</span>: <span class="s">"Portrait 18"</span>, <span class="k">FileType</span>: <span class="n">3</span>, <span class="k">FileSize</span>: <span class="n">4</span>, <span class="k">LikeCnt</span>: <span class="n">2</span>, <span class="k">WatchCnt</span>: <span class="n">13</span>, <span class="k">Classify</span>: <span class="n">3</span>, <span class="k">Content</span>: <span class="s">"..."</span>, <span class="k">IsLike</span>: <span class="n">0</span>, <span class="k">IsFollow</span>: <span class="n">0</span>, <span class="k">Date</span>: <span class="n">1768119137</span> },
+  ...
+], <span class="k">expire</span>: <span class="n">1</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Command</span>: <span class="s">"GetCategoryFileListV2"</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>GetExpertListV4</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">"Command"</span>: <span class="s">"GetExpertListV4"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">ExpertList</span>: [{ <span class="k">UserId</span>, <span class="k">NickName</span>, <span class="k">HeadId</span>, <span class="k">FollowCnt</span>, <span class="k">FansCnt</span>, <span class="k">Level</span>, <span class="k">IsFollow</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>GetGalleryAdvert</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">RegionId</span>: <span class="s">"33"</span>, <span class="k">LastIndex</span>: <span class="n">1744856938</span>, <span class="k">"Command"</span>: <span class="s">"GetGalleryAdvert"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">ImageId</span>: <span class="s">""</span>, <span class="k">LinkUrl</span>: <span class="s">""</span>, <span class="k">IsCache</span>: <span class="n">1</span>, <span class="k">ResId</span>: <span class="n">2</span>, <span class="k">Region</span>: <span class="s">"N86"</span>, <span class="k">AdvertName</span>: <span class="s">"Black Friday Early Sale"</span>, <span class="k">LastIndex</span>: <span class="n">1744856938</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>GetMyLikeListV3</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">FileSize</span>: <span class="n">7</span>, <span class="k">"Command"</span>: <span class="s">"GetMyLikeListV3"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">FileList</span>: [{ <span class="k">GalleryId</span>, <span class="k">FileId</span>, <span class="k">FileName</span>, <span class="k">FileType</span>, <span class="k">LikeCnt</span>, <span class="k">WatchCnt</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>GetMyUploadListV3</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">FileSize</span>: <span class="n">7</span>, <span class="k">"Command"</span>: <span class="s">"GetMyUploadListV3"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">FileList</span>: [{ <span class="k">GalleryId</span>, <span class="k">FileId</span>, <span class="k">FileName</span>, <span class="k">FileType</span>, <span class="k">LikeCnt</span>, <span class="k">WatchCnt</span>, <span class="k">CreateTime</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>GetNewAppVersion</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">IsAndroid</span>: <span class="n">0</span>, <span class="k">Langue</span>: <span class="s">"en"</span>, <span class="k">"Command"</span>: <span class="s">"GetNewAppVersion"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">Version</span>: <span class="n">3002</span>, <span class="k">Describe</span>: <span class="s">"Please Update the latest Divoom APP..."</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>GetSomeoneInfoV2</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">SomeOneUserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">Language</span>: <span class="s">"en"</span>, <span class="k">"Command"</span>: <span class="s">"GetSomeoneInfoV2"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">NickName</span>: <span class="s">"piloo"</span>, <span class="k">HeadId</span>: <span class="s">"group1/M00/02/4B/..."</span>, <span class="k">Score</span>: <span class="n">0</span>, <span class="k">PixelFlag</span>: <span class="n">1</span>, <span class="k">LikeCnt</span>: <span class="n">0</span>, <span class="k">FansCnt</span>: <span class="n">0</span>, <span class="k">FollowCnt</span>: <span class="n">0</span>, <span class="k">Level</span>: <span class="n">1</span>, <span class="k">IsFollow</span>: <span class="n">0</span>, <span class="k">BlackFlag</span>: <span class="n">0</span>, <span class="k">MessageFlag</span>: <span class="n">1</span>, <span class="k">RegionId</span>: <span class="n">33</span>, <span class="k">CountryISOCode</span>: <span class="s">"FR"</span>, <span class="k">MedalList</span>: [{ <span class="k">ImageId</span>: <span class="s">"group1/M00/..."</span> }, ...], <span class="k">WebUrl</span>: <span class="s">"https://pixel.divoom-gz.com/#/pages/index/udetail?uid=..."</span>, <span class="k">Command</span>: <span class="s">"GetSomeoneInfoV2"</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>GetSomeoneListV3</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">SomeOneUserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">FileSize</span>: <span class="n">7</span>, <span class="k">"Command"</span>: <span class="s">"GetSomeoneListV3"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">FileList</span>: [{ <span class="k">GalleryId</span>, <span class="k">FileId</span>, <span class="k">FileName</span>, <span class="k">FileType</span>, <span class="k">LikeCnt</span>, <span class="k">WatchCnt</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>GetStartLogo</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">RegionId</span>: <span class="s">"33"</span>, <span class="k">"Command"</span>: <span class="s">"GetStartLogo"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">1</span>, <span class="k">ReturnMessage</span>: <span class="s">"Invalid or Disable, LogoId=2"</span>, <span class="k">ImageId</span>: <span class="s">""</span>, <span class="k">LinkUrl</span>: <span class="s">""</span>, <span class="k">expire</span>: <span class="n">1</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>GetUserAllInfo</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">CountryISOCode</span>: <span class="s">"FR"</span>, <span class="k">TimeZone</span>: <span class="s">"+1"</span>, <span class="k">Language</span>: <span class="s">"en"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">Email</span>: <span class="s">"&lt;EMAIL&gt;"</span>, <span class="k">Nickname</span>: <span class="s">"piloo"</span>, <span class="k">HeadId</span>: <span class="s">"group1/M00/..."</span>, <span class="k">UserToken</span>: <span class="s">"BEOh...@ynfz.cn.rongnav.com"</span>, <span class="k">DeviceFlag</span>: <span class="n">0</span>, <span class="k">ManagerFlag</span>: <span class="n">false</span>, <span class="k">VendorFlag</span>: <span class="n">false</span>, <span class="k">TimeStamp</span>: <span class="n">1768151918</span>, <span class="k">RegionId</span>: <span class="n">33</span>, <span class="k">CountryISOCode</span>: <span class="s">"FR"</span>, <span class="k">GalleryHadMatch</span>: <span class="s">"1"</span>, <span class="k">GalleryMatchName</span>: <span class="s">"NYE Rave2026"</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Lottery/GetLotteryCnt</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">"Command"</span>: <span class="s">"Lottery/GetLotteryCnt"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">LotteryCnt</span>: <span class="n">0</span>, <span class="k">LotteryMax</span>: <span class="n">5</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Message/GetCustomInfo</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">CountryISOCode</span>: <span class="s">"FR"</span>, <span class="k">"Command"</span>: <span class="s">"Message/GetCustomInfo"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">CustomUserId</span>: <span class="n">300000001</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Message/GetUnReadCnt</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"Message/GetUnReadCnt"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">LikeUnReadCnt</span>: <span class="s">"0"</span>, <span class="k">CommentUnReadCnt</span>: <span class="s">"0"</span>, <span class="k">FansUnReadCnt</span>: <span class="s">"0"</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Command</span>: <span class="s">"Message/GetUnReadCnt"</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>MessageGroup/GetGroupList</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"MessageGroup/GetGroupList"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">GroupList</span>: [{ <span class="k">GroupId</span>, <span class="k">GroupName</span>, <span class="k">GroupImageId</span>, <span class="k">MemberCnt</span>, <span class="k">UnReadCnt</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>MessageGroup/WatchGroup</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">GroupId</span>: <span class="s">"French"</span>, <span class="k">"Command"</span>: <span class="s">"MessageGroup/WatchGroup"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="act">ACT</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Playlist/GetMyList</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">"Command"</span>: <span class="s">"Playlist/GetMyList"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">PlayList</span>: [{ <span class="k">PlayListId</span>, <span class="k">PlayListName</span>, <span class="k">PlayListImageId</span>, <span class="k">FileCount</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Playlist/GetSomeOneList</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">SomeOneUserId</span>: <span class="n">int</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">"Command"</span>: <span class="s">"Playlist/GetSomeOneList"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">PlayList</span>: [{ <span class="k">PlayListId</span>, <span class="k">PlayListName</span>, <span class="k">PlayListImageId</span>, <span class="k">FileCount</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>PostUserRegionId</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">RegionId</span>: <span class="n">33</span>, <span class="k">"Command"</span>: <span class="s">"PostUserRegionId"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Radio/GetFavorites</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">"Command"</span>: <span class="s">"Radio/GetFavorites"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">RadioList</span>: [{ <span class="k">RadioId</span>, <span class="k">RadioName</span>, <span class="k">RadioUrl</span>, <span class="k">RadioImageId</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Radio/GetHistories</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">"Command"</span>: <span class="s">"Radio/GetHistories"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">RadioList</span>: [{ <span class="k">RadioId</span>, <span class="k">RadioName</span>, <span class="k">RadioUrl</span>, <span class="k">RadioImageId</span>, <span class="k">PlayTime</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Radio/SetHistory</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">RadioId</span>: <span class="n">int</span>, <span class="k">"Command"</span>: <span class="s">"Radio/SetHistory"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>SearchGalleryV3</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">Keyword</span>: <span class="s">"cat"</span>, <span class="k">FileSize</span>: <span class="n">7</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">"Command"</span>: <span class="s">"SearchGalleryV3"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">FileList</span>: [{ <span class="k">GalleryId</span>, <span class="k">FileId</span>, <span class="k">FileName</span>, <span class="k">FileType</span>, <span class="k">LikeCnt</span>, <span class="k">WatchCnt</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>SearchUser</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Keywords</span>: <span class="s">"Tenderlove"</span>, <span class="k">Language</span>: <span class="s">"en"</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">26</span>, <span class="k">"Command"</span>: <span class="s">"SearchUser"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">TotalListNum</span>: <span class="n">1000</span>, <span class="k">UserList</span>: [{ <span class="k">UserId</span>, <span class="k">NickName</span>, <span class="k">HeadId</span>, <span class="k">FansCnt</span>, <span class="k">Score</span>, <span class="k">RegionId</span>, <span class="k">CountryISOCode</span>, <span class="k">IsFollow</span>, <span class="k">Level</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>Tag/SearchTagMoreV2</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>, <span class="k">UserId</span>, <span class="k">TagName</span>: <span class="s">"pixel"</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">"Command"</span>: <span class="s">"Tag/SearchTagMoreV2"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">TagList</span>: [{ <span class="k">TagId</span>, <span class="k">TagName</span>, <span class="k">UseCnt</span> }] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>User/CollectionDevice</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">AppSysVersion</span>: <span class="s">"26.2"</span>, <span class="k">AppPhoneType</span>: <span class="s">"iPhone17,2"</span>, <span class="k">"Command"</span>: <span class="s">"User/CollectionDevice"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>User/CollectionWIFI</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">WiFiSSID</span>: <span class="s">"..."</span>, <span class="k">WiFiMac</span>: <span class="s">""</span>, <span class="k">WiFiPassword</span>: <span class="s">"..."</span>, <span class="k">"Command"</span>: <span class="s">"User/CollectionWIFI"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>User/DefaultLocation</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Latitude</span>: <span class="n">50.7557</span>, <span class="k">Longitude</span>: <span class="n">2.2665</span>, <span class="k">"Command"</span>: <span class="s">"User/DefaultLocation"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Command</span>: <span class="s">"User/DefaultLocation"</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>User/GetBlackList</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">100</span>, <span class="k">"Command"</span>: <span class="s">"User/GetBlackList"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">BlackList</span>: [] }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>User/GetKidsMode</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">"Command"</span>: <span class="s">"User/GetKidsMode"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">KidsMode</span>: <span class="n">0</span>, <span class="k">KidsPassword</span>: <span class="n">0</span>, <span class="k">ForbidPrivateChat</span>: <span class="n">0</span>, <span class="k">ForbidGroupChat</span>: <span class="n">0</span>, <span class="k">ForbidComment</span>: <span class="n">0</span>, <span class="k">ForbidSearch</span>: <span class="n">0</span>, <span class="k">OnlyLikeSort</span>: <span class="n">0</span>, <span class="k">ForbidLogout</span>: <span class="n">0</span>, <span class="k">ForbidAI</span>: <span class="n">0</span>, <span class="k">Command</span>: <span class="s">"User/GetKidsMode"</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>User/PostCountryISOCode</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">CountryISOCode</span>: <span class="s">"FR"</span>, <span class="k">TimeZoneCity</span>: <span class="s">"Europe/Paris"</span>, <span class="k">"Command"</span>: <span class="s">"User/PostCountryISOCode"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>User/SetAppVersion</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">AppVersion</span>: <span class="n">3220</span>, <span class="k">"Command"</span>: <span class="s">"User/SetAppVersion"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span> }
+</div></details></td><td class="set">SET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+    <tr><td><details><summary>UserLogin</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Email</span>: <span class="s">"user@example.com"</span>, <span class="k">Password</span>: <span class="s">"..."</span>, <span class="k">"Command"</span>: <span class="s">"UserLogin"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">error_code</span>: <span class="n">0</span>, <span class="k">Token</span>: <span class="n">int</span>, <span class="k">UserId</span>: <span class="n">int</span>, <span class="k">NickName</span>: <span class="s">"..."</span>, <span class="k">HeadId</span>: <span class="s">"..."</span> }
+</div></details></td><td class="act">ACT</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+    <tr><td><details><summary>Weather/SearchCity</summary><div class="payload">
+<span class="label">Request (cloud)</span>
+{ <span class="k">Token</span>: <span class="n">&lt;TOKEN&gt;</span>, <span class="k">UserId</span>: <span class="n">&lt;USER_ID&gt;</span>, <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">CityName</span>: <span class="s">"Paris"</span>, <span class="k">StartNum</span>: <span class="n">1</span>, <span class="k">EndNum</span>: <span class="n">30</span>, <span class="k">"Command"</span>: <span class="s">"Weather/SearchCity"</span> }
+
+<span class="label">Response</span>
+{ <span class="k">ReturnCode</span>: <span class="n">0</span>, <span class="k">CityList</span>: [
+  { <span class="k">CityId</span>: <span class="n">192440</span>, <span class="k">CityName</span>: <span class="s">"Paris"</span>, <span class="k">Country</span>: <span class="s">"FR"</span>, <span class="k">Lat</span>: <span class="n">48.8534</span>, <span class="k">Lon</span>: <span class="n">2.3486</span> },
+  { <span class="k">CityId</span>: <span class="n">386122</span>, <span class="k">CityName</span>: <span class="s">"Paris"</span>, <span class="k">Country</span>: <span class="s">"CA"</span>, <span class="k">Lat</span>: <span class="n">43.2</span>, <span class="k">Lon</span>: <span class="n">-80.38</span> },
+  ...
+], <span class="k">DeviceId</span>: <span class="n">&lt;DEVICE_ID&gt;</span>, <span class="k">Command</span>: <span class="s">"Weather/SearchCity"</span> }
+</div></details></td><td class="get">GET</td><td class="ok">●</td><td class="no">○</td><td class="no">○</td><td></td></tr>
+
+  </tbody>
+</table>
+
+</body>
+</html>
